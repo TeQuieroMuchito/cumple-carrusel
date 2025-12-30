@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para mi muñeca hermosa 🎂</title>
+    <link
+      rel="icon"
+      href="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Heart_coraz%C3%B3n.svg/250px-Heart_coraz%C3%B3n.svg.png"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #1a1a2e, #16213e);
+        font-family: "Arial", sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+      }
+
+      .carousel {
+        width: 90vw;
+        max-width: 360px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+      }
+
+      .slide {
+        display: none;
+        padding: 18px;
+        text-align: center;
+        animation: fade 0.6s ease;
+      }
+
+      .slide.active {
+        display: block;
+      }
+
+      .slide img {
+        width: 100%;
+        height: auto;
+        border-radius: 18px;
+        margin-bottom: 14px;
+      }
+
+      .slide p {
+        font-size: 1.1rem;
+        line-height: 1.4;
+        color: #f8f8f8;
+      }
+
+      .final {
+        display: none;
+        padding: 30px 20px;
+        text-align: center;
+        animation: fade 0.6s ease;
+      }
+
+      .final.active {
+        display: block;
+      }
+
+      .final h2 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+      }
+
+      .final p {
+        font-size: 1.3rem;
+        color: #ffd6e0;
+      }
+
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      .xd {
+        width: 260px;
+        height: 400px;
+        border-radius: 12px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="carousel">
+      <div class="slide active">
+        <img src="img1.png" alt="Recuerdo 1" />
+        <p>Desde chiquita, ya tenías una luz especial ✨</p>
+      </div>
+
+      <div class="slide">
+        <img src="img2.png" alt="Recuerdo 2" />
+        <p>Siempre tan dulce, tan única, tan tú 💕</p>
+      </div>
+
+      <div class="slide">
+        <img src="img6.png" alt="Recuerdo 3" />
+        <p>Tu ternura no cambió, solo se volvió más profunda 💝</p>
+      </div>
+      <div class="slide">
+        <img src="img3.png" alt="Recuerdo 3" />
+        <p>El brillo que tenías de niña sigue acompañándote hoy 💓</p>
+      </div>
+      <div class="slide">
+        <img src="img4.png" alt="Recuerdo 3" />
+        <p>Tu dulzura no fue aprendida, siempre fue parte de ti 💕</p>
+      </div>
+      <div class="slide">
+        <img src="img5.png" alt="Recuerdo 3" />
+        <p>
+          Desde niña, ya tenías una forma especial de iluminar todo a tu
+          alrededor ❤️
+        </p>
+      </div>
+
+      <div class="final">
+        <h2>🎉 Feliz cumpleaños 🎉</h2>
+        <img class="xd" src="cumple.png" alt="s" />
+        <p>Gordita hermosa 🎂</p>
+      </div>
+    </div>
+
+    <script>
+      const slides = document.querySelectorAll(".slide");
+      const finalSlide = document.querySelector(".final");
+
+      let index = 0;
+
+      setInterval(() => {
+        if (index < slides.length - 1) {
+          slides[index].classList.remove("active");
+          index++;
+          slides[index].classList.add("active");
+        } else {
+          slides[index].classList.remove("active");
+          finalSlide.classList.add("active");
+        }
+      }, 3000);
+    </script>
+  </body>
+</html>
